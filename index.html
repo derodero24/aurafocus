@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraFocus — Premium Focus Companion</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Animated Gradients -->
+    <div class="bg-gradient bg-indigo"></div>
+    <div class="bg-gradient bg-cyan"></div>
+    <div class="bg-gradient bg-orange"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="logo-glow"></div>
+                <span class="brand-text">AuraFocus</span>
+            </div>
+            <div class="date-time" id="current-time-display">--:--:--</div>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="app-main">
+            <!-- Left Card: Ambient Synth & Visualizer -->
+            <section class="card glass-card ambient-section">
+                <div class="card-header">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <h2>Aura Soundscape</h2>
+                </div>
+                <p class="section-desc">Procedural synthesis using Web Audio API</p>
+
+                <!-- Sound Controls -->
+                <div class="synth-controls">
+                    <!-- Binaural Focus -->
+                    <div class="control-row" id="row-binaural">
+                        <div class="row-header">
+                            <span class="sound-title">Binaural Beats <span class="badge">10Hz Alpha</span></span>
+                            <button class="icon-btn play-toggle" data-sound="binaural" aria-label="Toggle Binaural Beats">
+                                <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                            </button>
+                        </div>
+                        <div class="slider-container">
+                            <svg class="slider-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            <input type="range" class="volume-slider" id="slider-binaural" min="0" max="100" value="40" disabled>
+                        </div>
+                    </div>
+
+                    <!-- Rainstorm -->
+                    <div class="control-row" id="row-rain">
+                        <div class="row-header">
+                            <span class="sound-title">Deep Rainstorm <span class="badge">Synthesized Noise</span></span>
+                            <button class="icon-btn play-toggle" data-sound="rain" aria-label="Toggle Rainstorm">
+                                <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                            </button>
+                        </div>
+                        <div class="slider-container">
+                            <svg class="slider-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            <input type="range" class="volume-slider" id="slider-rain" min="0" max="100" value="50" disabled>
+                        </div>
+                    </div>
+
+                    <!-- Campfire -->
+                    <div class="control-row" id="row-campfire">
+                        <div class="row-header">
+                            <span class="sound-title">Campfire Crackle <span class="badge">Procedural Audio</span></span>
+                            <button class="icon-btn play-toggle" data-sound="campfire" aria-label="Toggle Campfire">
+                                <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                            </button>
+                        </div>
+                        <div class="slider-container">
+                            <svg class="slider-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                            <input type="range" class="volume-slider" id="slider-campfire" min="0" max="100" value="30" disabled>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualizer -->
+                <div class="visualizer-container">
+                    <canvas id="visualizer-canvas"></canvas>
+                    <div class="visualizer-overlay">Audio Engine Inactive</div>
+                </div>
+            </section>
+
+            <!-- Center Card: Zen Pomodoro -->
+            <section class="card glass-card pomodoro-section">
+                <div class="timer-modes">
+                    <button class="mode-btn active" data-mode="focus">Focus</button>
+                    <button class="mode-btn" data-mode="short">Short Break</button>
+                    <button class="mode-btn" data-mode="long">Long Break</button>
+                </div>
+
+                <div class="timer-display-container">
+                    <!-- Progress Circle SVG -->
+                    <svg class="progress-ring" viewBox="0 0 220 220">
+                        <circle class="progress-ring-bg" cx="110" cy="110" r="98"></circle>
+                        <circle class="progress-ring-bar" id="timer-progress" cx="110" cy="110" r="98"></circle>
+                    </svg>
+                    <div class="timer-time" id="timer-time-display">25:00</div>
+                    <div class="timer-status" id="timer-status-text">Ready to flow</div>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="control-btn secondary-btn" id="btn-reset" aria-label="Reset Timer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                    </button>
+                    <button class="control-btn primary-btn" id="btn-play-pause" aria-label="Start Timer">
+                        <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <svg class="pause-icon hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                    </button>
+                    <button class="control-btn secondary-btn" id="btn-skip" aria-label="Skip Session">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                    </button>
+                </div>
+
+                <div class="session-counter">
+                    <span id="session-count-label">Completed sessions: 0</span>
+                </div>
+            </section>
+
+            <!-- Right Card: Flow Tasks -->
+            <section class="card glass-card tasks-section">
+                <div class="card-header">
+                    <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M3 20h.01M3 14h.01M3 8h.01M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+                    <h2>Flow Goals</h2>
+                </div>
+                <p class="section-desc">Organize your sessions</p>
+
+                <!-- Input Task Form -->
+                <form id="task-form" class="task-form">
+                    <input type="text" id="task-input" placeholder="What will you focus on?" maxlength="50" required>
+                    <button type="submit" class="task-submit-btn" aria-label="Add goal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    </button>
+                </form>
+
+                <!-- Tasks List -->
+                <div class="task-list-container">
+                    <ul id="task-list" class="task-list">
+                        <!-- Dynamic items -->
+                    </ul>
+                </div>
+
+                <div class="task-footer">
+                    <span id="task-stats-text">0 active tasks</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Main Application Code -->
+    <script src="app.js"></script>
+</body>
+</html>
